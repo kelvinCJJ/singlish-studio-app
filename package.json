@@ -1,0 +1,16 @@
+{
+  "name": "singlish-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Singlish and English/Chinese meeting transcription for Apple Silicon",
+  "packageManager": "pnpm@10.33.2",
+  "engines": { "node": ">=22", "pnpm": ">=10 <11" },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "setup:models": ".venv/bin/python scripts/setup_models.py",
+    "dev": "bash scripts/run.sh",
+    "start": "bash scripts/run.sh",
+    "test": ".venv/bin/python -m pytest -q",
+    "check": "node --check static/app.js"
+  }
+}

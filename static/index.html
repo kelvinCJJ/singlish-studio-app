@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Local Singlish meeting transcription, speaker identification and audio review.">
+<title>Singlish Studio — Listen, label, keep the conversation</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+<aside class="library" id="library" aria-label="Recording library">
+<a class="brand" href="/" aria-label="Singlish Studio home"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Singlish<br><b>Studio</b></span></a>
+<button class="import-button" id="importButton"><span data-icon="plus"></span> Import recording</button>
+<input type="file" id="fileInput" accept="audio/*,video/*,.m4a,.flac,.ogg" hidden>
+<div class="library-label">Your recordings <span id="recordingCount">0</span></div>
+<nav id="sessionList" aria-label="Processed recordings"></nav>
+<details class="source-disclosure" id="sourceDisclosure"><summary>From your meeting folder <span data-icon="chevron"></span></summary><div id="sourceList"></div></details>
+<div class="local-note"><span data-icon="shield"></span><div><b>On your Mac. Yours.</b><p>Audio and transcripts stay here.</p></div></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="top-left"><button class="icon-button mobile-only" id="libraryToggle" aria-label="Show recording library"><span data-icon="menu"></span></button><span class="breadcrumb">Recordings <span>/</span> Review transcript</span></div><div class="top-actions"><span class="save-status" id="saveStatus" role="status">Saved on this Mac</span><details class="export-menu"><summary class="button subtle"><span data-icon="download"></span> Export <span data-icon="chevron"></span></summary><div class="export-options"><button data-export="txt">Plain text (.txt)</button><button data-export="srt">Subtitles (.srt)</button><button data-export="json">Full transcript (.json)</button></div></details></div></header>
+<main id="workspace">
+<div class="document-heading"><div><h1 id="recordingTitle">Your next conversation.</h1><div class="recording-meta" id="recordingMeta">Import a recorded meeting to get started.</div></div><button class="button subtle mobile-people" id="peopleToggle"><span data-icon="users"></span> Speakers</button></div>
+<div id="processArea"></div>
+<section class="timeline" id="timeline" aria-label="Audio overview" hidden><div class="timeline-caption"><span><span class="tiny-dot"></span> Conversation overview</span><span id="timelineRange"></span></div><div class="waveform-wrap"><canvas id="waveform" height="66" aria-hidden="true"></canvas><input id="waveSeek" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek within recording excerpt"></div><div id="speakerLanes" class="speaker-lanes"></div></section>
+<div class="review-layout">
+<section class="transcript-panel" aria-label="Transcript">
+<div class="transcript-tools"><div class="tabs" role="group" aria-label="Transcript view"><button id="allTab" class="tab active">Transcript</button><button id="reviewTab" class="tab">Needs a listen <span id="reviewCount">0</span></button></div><label class="search"><span data-icon="search"></span><input id="searchInput" type="search" placeholder="Find in transcript" aria-label="Find in transcript"><kbd>⌘ K</kbd></label></div>
+<div class="transcript-intro" id="transcriptIntro"><span data-icon="cursor"></span> Click any word to hear it in the recording.<label class="follow-control"><input type="checkbox" id="followAudio"> Follow audio</label></div>
+<div id="activeFilter" class="active-filter" hidden></div>
+<div id="transcript" class="transcript"><div class="empty-state"><span data-icon="audio"></span><h2>Make sense of every voice.</h2><p>Import a meeting, then listen to the transcript and put a name to each speaker.</p><button class="button primary" id="emptyImport">Import a recording</button></div></div>
+</section>
+<aside class="people" id="people" aria-label="Identify speakers"><div class="people-heading"><h2>Put a name to a voice.</h2><button class="icon-button mobile-people" id="peopleClose" aria-label="Close speakers"><span data-icon="close"></span></button></div><p class="people-help">Listen to a sample, then name the speaker. Their name updates throughout.</p><div id="speakerList"></div><div class="review-tip"><span data-icon="headphones"></span><div><b>A quick listening tip</b><p>Start with a longer passage. Short replies and people talking over each other can be harder to identify.</p></div></div><div class="engine-note"><b>Transcribed locally</b><span id="engineModel">Whisper Small · Singlish</span><span>Nemotron 3 · Speaker labels</span></div></aside>
+</div>
+</main>
+<footer class="transport" id="transport"><div class="transport-buttons"><button class="icon-button" id="backButton" aria-label="Back five seconds"><span data-icon="rewind"></span></button><button class="play-button" id="playButton" aria-label="Play recording"><span data-icon="play"></span></button><button class="icon-button" id="forwardButton" aria-label="Forward five seconds"><span data-icon="forward"></span></button></div><div class="playback-info"><strong id="playingName">Ready when you are</strong><span id="playingDetail">Select a passage to listen</span></div><div class="transport-progress"><time id="currentTime">00:00</time><input type="range" id="playerSeek" min="0" max="1" value="0" step="0.01" aria-label="Playback position"><time id="totalTime">00:00</time></div><label class="speed-control"><span class="sr-only">Playback speed</span><select id="speedSelect"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="icon-button" id="volumeButton" aria-label="Mute audio"><span data-icon="volume"></span></button></footer>
+</div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
